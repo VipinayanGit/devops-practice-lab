@@ -33,3 +33,6 @@ jobs:
 
       - name: Test Application Health
         run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/api/health
+
+      - name: Check Running Containers
+        run: docker compose ps
