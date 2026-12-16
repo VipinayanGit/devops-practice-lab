@@ -29,8 +29,8 @@ jobs:
         working-directory: backend
 
       - name: Building backend docker image
-        run: docker built -t devops-backend:latest ./backend
+        run: docker build -t devops-backend:latest ./backend
 
       - name: Building frontend docker image
-        run: docker built -t devops-frontend:latest ./frontend        
+        run: docker build -t devops-frontend:latest ./frontend        
       
