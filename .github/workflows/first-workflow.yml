@@ -1,5 +1,5 @@
 
-name: My First Workflow
+name: Backend CI Pipeline
 
 on:
   push:
@@ -7,15 +7,19 @@ on:
       - main
 
 jobs:
-  first-job:
+  backend-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Welcome Message
-        run: echo "Hello! My first GitHub Actions workflow is running."
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Check Current Directory
-        run: pwd
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-      - name: List Project Files
-        run: ls -la
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
