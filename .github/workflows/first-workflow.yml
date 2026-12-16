@@ -31,8 +31,12 @@ jobs:
       - name: Building backend docker image
         run: docker compose up -d --build
 
+      - name: Check Running Containers
+        run: docker compose ps -a
+
+      - name: Check docker logs
+        run: docker compose logs --no-color
+
       - name: Test Application Health
         run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/api/health
 
-      - name: Check Running Containers
-        run: docker compose ps
