@@ -30,4 +30,6 @@ jobs:
 
       - name: Building backend docker image
         run: docker compose up -d --build
-      
+
+      - name: Test Application Health
+        run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/api/health
