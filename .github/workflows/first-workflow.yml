@@ -1,0 +1,21 @@
+
+name: My First Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Welcome Message
+        run: echo "Hello! My first GitHub Actions workflow is running."
+
+      - name: Check Current Directory
+        run: pwd
+
+      - name: List Project Files
+        run: ls -la
